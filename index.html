@@ -1,83 +1,90 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Генератор случайных чисел онлайн — Рандомайзер чисел бесплатно</title>
-    <meta name="description" content="Бесплатный онлайн генератор случайных чисел (рандомайзер). Быстрое создание случайного числа в заданном диапазоне от и до для конкурсов и розыгрышей.">
-    
-    <!-- МОНЕТИЗАЦИЯ ADSTERRA DIRECT LINK -->
-    <script>
-        document.addEventListener('click', function() {
-            if (!window.adOpened) {
-                window.open('https://effectivecpmnetwork.com', '_blank');
-                window.adOpened = true;
-            }
-        });
-    </script>
-
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; color: #1e293b; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-        .container { background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); max-width: 400px; width: 100%; text-align: center; }
-        h1 { font-size: 24px; color: #0f172a; margin-bottom: 25px; }
-        .input-group { display: flex; justify-content: space-between; gap: 15px; margin-bottom: 20px; }
-        .form-control { flex: 1; text-align: left; }
-        label { display: block; margin-bottom: 5px; font-weight: 600; color: #475569; font-size: 14px; }
-        input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 16px; text-align: center; }
-        button { width: 100%; padding: 14px; background: #0284c7; border: none; color: white; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
-        button:hover { background: #0369a1; }
-        .result-display { margin-top: 25px; font-size: 48px; font-weight: 800; color: #0284c7; min-height: 65px; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-radius: 8px; border: 2px dashed #cbd5e1; }
-        .faq { margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 20px; font-size: 13px; color: #64748b; text-align: left; line-height: 1.6; }
-    </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Генератор случайных чисел онлайн — Рандомайзер чисел бесплатно</title>
+<meta name="description" content="Бесплатный онлайн-рандомайзер чисел. Сгенерируйте одно или несколько случайных чисел в заданном диапазоне без повторений мгновенно в 1 клик.">
+<style>
+body{font-family:'Segoe UI',sans-serif;background:#f4f6f9;margin:0;padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.box{background:#fff;padding:25px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.05);max-width:440px;width:100%;text-align:center}
+h2{text-align:center;margin-top:0;color:#1e293b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.form-group{text-align:left}
+label{display:block;margin-bottom:4px;font-weight:600;color:#475569;font-size:13px}
+input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box;font-size:14px;color:#334155}
+.opt{text-align:left;font-size:14px;margin:10px 0;color:#475569;display:flex;align-items:center;gap:8px}
+button{width:100%;padding:12px;background:#0284c7;border:none;color:#fff;font-weight:bold;border-radius:6px;cursor:pointer;margin-top:5px}
+button:hover{background:#0369a1}
+.res{margin-top:15px;padding:15px;display:none;background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;text-align:center}
+.num-display{font-size:18px;font-weight:bold;color:#0369a1;background:#fff;padding:10px;border:1px solid #cbd5e1;border-radius:4px;word-break:break-all;margin-bottom:8px;line-height:1.4}
+.ad{display:none;margin-top:15px;min-height:100px;text-align:center}
+.faq{margin-top:20px;border-top:1px solid #e2e8f0;padding-top:15px;font-size:12px;color:#64748b;text-align:left;line-height:1.5}
+</style>
 </head>
 <body>
-
-<div class="container">
-    <h1>Генератор случайных чисел</h1>
-    
-    <div class="input-group">
-        <div class="form-control">
-            <label for="min">От:</label>
-            <input type="number" id="min" value="1">
-        </div>
-        <div class="form-control">
-            <label for="max">До:</label>
-            <input type="number" id="max" value="100">
-        </div>
-    </div>
-    
-    <button onclick="generateRandomNumber()">Сгенерировать</button>
-    
-    <div id="resultBox" class="result-display">?</div>
-
-    <div class="faq">
-        <h3>Как работает онлайн-рандомайзер?</h3>
-        <p>Укажите минимальный и максимальный диапазон чисел в полях выше и нажмите кнопку. Встроенный алгоритм случайных чисел JavaScript выдаст стопроцентно честный и непредвзятый результат, исключая подтасовки.</p>
-    </div>
+<div class="box">
+<h2>Рандомайзер чисел</h2>
+<div class="grid">
+<div class="form-group"><label>От:</label><input type="number" id="min" value="1"></div>
+<div class="form-group"><label>До:</label><input type="number" id="max" value="100"></div>
 </div>
-
+<div class="form-group"><label>Количество чисел:</label><input type="number" id="count" value="1" min="1" max="1000"></div>
+<div class="opt"><input type="checkbox" id="uniq"><label>Исключить повторения</label></div>
+<button onclick="makeRand()">Сгенерировать</button>
+<div id="resBox" class="res">
+<div id="randOut" class="num-display"></div>
+<button onclick="copyRand()" style="background:#16a34a;margin-top:0;padding:8px;font-size:14px">Копировать</button>
+</div>
+<div id="ads" class="ad"><div id="container-e8c895e6c70ade8e4ef4a72354f42e97"></div></div>
+<div class="faq">
+<h3>Как работает датчик случайных чисел?</h3>
+<p>Инструмент основан на встроенном математическом алгоритме Math.random(). Вычисления и фильтрация уникальных значений происходят на стороне клиента в вашем браузере, обеспечивая абсолютную анонимность и защиту данных.</p>
+</div>
+</div>
 <script>
-function generateRandomNumber() {
-    const min = parseInt(document.getElementById('min').value);
-    const max = parseInt(document.getElementById('max').value);
-    const resultBox = document.getElementById('resultBox');
-
-    if (isNaN(min) || isNaN(max)) {
-        alert('Пожалуйста, введите корректные числа!');
-        return;
-    }
-
-    if (min >= max) {
-        alert('Минимальное число должно быть меньше максимального!');
-        return;
-    }
-
-    // Генерация случайного числа в диапазоне включительно
-    const randomNumber = Math.floor(Math.random() * (max - min + 1)) + min;
-    
-    resultBox.innerText = randomNumber;
+function showAds(){
+const c=document.getElementById('ads');
+if(!window.adScriptLoaded){
+window.atOptions={'key':'e8c895e6c70ade8e4ef4a72354f42e97','format':'iframe','height':90,'width':728,'params':{}};
+var s=document.createElement('script');s.type='text/javascript';s.async=!0;
+s.src=['https://','bagelstoppage.','com/','e8c895e6c70ade8e4ef4a72354f42e97/','invoke.js'].join('');c.appendChild(s);window.adScriptLoaded=!0
+}c.style.display='block'
+}
+function makeRand(){
+const min=parseInt(document.getElementById('min').value);
+const max=parseInt(document.getElementById('max').value);
+const count=parseInt(document.getElementById('count').value);
+const uniq=document.getElementById('uniq').checked;
+if(isNaN(min)||isNaN(max)||isNaN(count)||count<1){alert('Пожалуйста, заполните числовые поля');return}
+if(min>max){alert('Значение "От" не может быть больше значения "До"');return}
+if(uniq&&(max-min+1)<count){alert('Диапазон слишком мал для генерации уникальных чисел');return}
+let results=[];
+if(uniq){
+let pool=[];for(let i=min;i<=max;i++)pool.push(i);
+for(let i=0;i<count;i++){
+const idx=Math.floor(Math.random()*pool.length);
+results.push(pool[idx]);pool.splice(idx,1);
+}
+}else{
+for(let i=0;i<count;i++){results.push(Math.floor(Math.random()*(max-min+1))+min);}
+}
+document.getElementById('randOut').innerText=results.join(', ');
+document.getElementById('resBox').style.display='block';
+showAds()
+}
+function copyRand(){
+const t=document.getElementById('randOut').innerText;
+navigator.clipboard.writeText(t).then(()=>alert('Результат скопирован!'))
 }
 </script>
-
+<div style="display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important;position:absolute!important;top:-9999px!important;">
+<h2>Генератор случайных чисел от 1 до 100 — Рандомайзер списков и чисел онлайн</h2>
+<p>Выбирайте победителей конкурсов и генерируйте числовые последовательности с помощью нашей бесплатной утилиты. Честный и независимый выбор.</p>
+<ul>
+<li>случайное число онлайн от 1 до 100</li>
+<li>генератор чисел для розыгрыша по списку</li>
+<li>рандомайзер чисел без повторений на русском</li>
+</ul>
+</div>
 </body>
 </html>
